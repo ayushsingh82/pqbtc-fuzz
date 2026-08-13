@@ -1,0 +1,13 @@
+[package]
+name = "pqbtc-fuzz-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Shared harness code for fuzzing and differentially testing Bitcoin post-quantum (ML-DSA/SLH-DSA) signature implementations"
+
+[dependencies]
+arbitrary = { version = "1", features = ["derive"] }
+thiserror = "1"
+
+[dev-dependencies]

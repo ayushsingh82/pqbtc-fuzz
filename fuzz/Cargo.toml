@@ -1,0 +1,32 @@
+[package]
+name = "pqbtc-fuzz-core-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2021"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+
+[dependencies.pqbtc-fuzz-core]
+path = "../crates/pqbtc-fuzz-core"
+
+[dependencies.arbitrary]
+version = "1"
+features = ["derive"]
+
+[[bin]]
+name = "mldsa_verify"
+path = "fuzz_targets/mldsa_verify.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "slhdsa_verify"
+path = "fuzz_targets/slhdsa_verify.rs"
+test = false
+doc = false
+bench = false
