@@ -22,6 +22,17 @@ export function TargetCard({ target }: { target: FuzzTarget }) {
         <StatusBadge status={target.status} />
       </div>
 
+      <div className="mt-3 flex flex-wrap gap-1.5">
+        {target.paramSets.map((p) => (
+          <span
+            key={p}
+            className="border border-box-border px-1.5 py-0.5 font-mono text-[10px] text-box-text-muted"
+          >
+            {p}
+          </span>
+        ))}
+      </div>
+
       <div className="mt-4">
         <div className="flex items-center justify-between text-xs text-box-text-muted">
           <span>Line coverage</span>
@@ -35,7 +46,28 @@ export function TargetCard({ target }: { target: FuzzTarget }) {
         </div>
       </div>
 
-      <div className="mt-4 flex items-center justify-between text-xs text-box-text-muted">
+      <div className="mt-4 grid grid-cols-3 divide-x divide-box-border border-t border-box-border pt-3 text-center">
+        <div>
+          <div className="font-mono text-sm text-box-text">{target.crashes}</div>
+          <div className="mt-0.5 text-[10px] uppercase tracking-wide text-box-text-muted">
+            Crashes
+          </div>
+        </div>
+        <div>
+          <div className="font-mono text-sm text-box-text">{target.hangs}</div>
+          <div className="mt-0.5 text-[10px] uppercase tracking-wide text-box-text-muted">
+            Hangs
+          </div>
+        </div>
+        <div>
+          <div className="font-mono text-sm text-box-text">{target.corpusFiles}</div>
+          <div className="mt-0.5 text-[10px] uppercase tracking-wide text-box-text-muted">
+            Corpus
+          </div>
+        </div>
+      </div>
+
+      <div className="mt-3 flex items-center justify-between text-xs text-box-text-muted">
         <span>{target.totalExecs.toLocaleString()} executions</span>
         <span>{target.lastRun ?? "no runs yet"}</span>
       </div>

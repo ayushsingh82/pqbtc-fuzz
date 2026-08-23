@@ -8,7 +8,7 @@ export function NavBar() {
   const onDashboard = pathname?.startsWith("/dashboard");
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 flex h-14 items-center border-b border-box-border bg-background/85 px-6 backdrop-blur-sm sm:px-8">
+    <header className="fixed inset-x-0 top-0 z-50 flex h-16 items-center border-b border-box-border bg-background/85 px-6 backdrop-blur-sm sm:px-8">
       <Link href="/" className="font-mono text-lg font-bold tracking-tight text-box-text">
         pqbtc-fuzz
       </Link>

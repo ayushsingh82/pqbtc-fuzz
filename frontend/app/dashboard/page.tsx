@@ -1,12 +1,23 @@
-import { Bug, GitCompareArrows, Target, Zap } from "lucide-react";
+import { Bug, GitCompareArrows, Target, Zap, ArrowRight } from "lucide-react";
 import { StatTile } from "@/components/StatTile";
 import { TargetCard } from "@/components/TargetCard";
-import { FindingsTable } from "@/components/FindingsTable";
 import { Eyebrow } from "@/components/Eyebrow";
-import { summary, targets, findings } from "@/lib/data";
+import { CoverageTrendChart } from "@/components/CoverageTrendChart";
+import { summary, targets, findings, coverageHistory } from "@/lib/data";
 
 function formatCompact(n: number): string {
   return new Intl.NumberFormat("en-US", { notation: "compact" }).format(n);
+}
+
+function SectionLink({ href }: { href: string }) {
+  return (
+    <a
+      href={href}
+      className="inline-flex items-center gap-1 text-xs font-medium text-highlight hover:opacity-80"
+    >
+      View all <ArrowRight size={12} />
+    </a>
+  );
 }
 
 export default function DashboardPage() {
@@ -20,7 +31,7 @@ export default function DashboardPage() {
           </span>
         </div>
         <h1 className="font-display text-2xl font-black tracking-[-0.02em] text-box-text sm:text-3xl">
-          Coverage &amp; findings
+          Overview
         </h1>
         <p className="mt-1.5 max-w-xl text-sm text-box-text-muted">
           The structural stub backend exercises the harness and CI end-to-end
@@ -49,8 +60,11 @@ export default function DashboardPage() {
         <StatTile icon={Bug} label="Crashes found" value={String(summary.crashes)} />
       </section>
 
-      <section id="targets" className="mt-10 scroll-mt-20">
-        <h2 className="text-sm font-medium text-box-text-muted">Fuzz targets</h2>
+      <section className="mt-10">
+        <div className="flex items-center justify-between">
+          <h2 className="text-sm font-medium text-box-text-muted">Fuzz targets</h2>
+          <SectionLink href="/dashboard/targets" />
+        </div>
         <div className="mt-3 grid gap-4 sm:grid-cols-2">
           {targets.map((t) => (
             <TargetCard key={t.id} target={t} />
@@ -58,11 +72,26 @@ export default function DashboardPage() {
         </div>
       </section>
 
-      <section id="findings" className="mt-10 scroll-mt-20 pb-4">
-        <h2 className="text-sm font-medium text-box-text-muted">Findings</h2>
-        <div className="mt-3">
-          <FindingsTable findings={findings} />
+      <section className="mt-10">
+        <div className="flex items-center justify-between">
+          <h2 className="text-sm font-medium text-box-text-muted">Coverage trend</h2>
+          <SectionLink href="/dashboard/coverage" />
         </div>
+        <div className="mt-3">
+          <CoverageTrendChart history={coverageHistory} />
+        </div>
+      </section>
+
+      <section className="mt-10 pb-4">
+        <div className="flex items-center justify-between">
+          <h2 className="text-sm font-medium text-box-text-muted">Findings</h2>
+          <SectionLink href="/dashboard/findings" />
+        </div>
+        <p className="mt-3 text-sm text-box-text-muted">
+          {findings.length === 0
+            ? "No findings yet."
+            : `${findings.length} finding${findings.length === 1 ? "" : "s"} recorded.`}
+        </p>
       </section>
     </div>
   );
