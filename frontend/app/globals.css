@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+:root {
+  --background: #08080a;
+  --panel: #0c0c0f;
+  --foreground: #fafafa;
+  --highlight: #fd5299;
+  --box-background: #08080a;
+  --box-text: #fafafa;
+  --box-text-muted: #c7c7cc;
+  --box-border: rgba(192, 192, 197, 0.28);
+  --box-border-strong: rgba(192, 192, 197, 0.55);
+  --status-good: #0ca30c;
+  --status-warning: #fab219;
+  --status-serious: #ec835a;
+  --status-critical: #d03b3b;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-panel: var(--panel);
+  --color-foreground: var(--foreground);
+  --color-highlight: var(--highlight);
+  --color-box-background: var(--box-background);
+  --color-box-text: var(--box-text);
+  --color-box-text-muted: var(--box-text-muted);
+  --color-box-border: var(--box-border);
+  --color-box-border-strong: var(--box-border-strong);
+  --color-status-good: var(--status-good);
+  --color-status-warning: var(--status-warning);
+  --color-status-serious: var(--status-serious);
+  --color-status-critical: var(--status-critical);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-outfit);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
